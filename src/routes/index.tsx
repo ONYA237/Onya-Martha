@@ -42,7 +42,7 @@ function Home() {
 
         <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-16 lg:grid-cols-[1.4fr_0.6fr]">
           <div>
-            <h1 className="display-xl text-[13vw] leading-[0.88] sm:text-[9vw] lg:text-[6.4vw] hero-title animate-hero">
+            <h1 className="display-xl text-[13vw] leading-[0.95] sm:text-[9vw] lg:text-[6.4vw] hero-title animate-hero">
               <span className="block uppercase">Good UX</span>
               <span className="block uppercase text-brand">Feels invisible.</span>
               <span className="block uppercase">I build that.</span>
