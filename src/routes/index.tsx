@@ -1,25 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { featuredProjects as newFeaturedProjects } from "@/data/featured";
-import { featuredProjects as moreFeaturedProjects } from "@/data/projects";
 import { marquee, profile } from "@/data/portfolio";
-import afrovision from "@/assets/Logos/afrovision.jpeg";
-import camsol from "@/assets/Logos/camsol.jpeg";
-import fapshi from "@/assets/Logos/fapshi.jpeg";
-import fondationDenise from "@/assets/Logos/fondation denise time mafodom.jpeg";
-import globalWomenImpact from "@/assets/Logos/global women impact.jpeg";
-import reepls from "@/assets/Logos/reepls.jpeg";
-import uzzenSheerah from "@/assets/Logos/uzzen sheerah.jpeg";
-
-const companyLogos = [
-  { src: afrovision, alt: "Afrovision", crop: "center 30%" },
-  { src: camsol, alt: "Camsol" },
-  { src: fapshi, alt: "Fapshi" },
-  { src: fondationDenise, alt: "Fondation Denise Time Mafodom" },
-  { src: globalWomenImpact, alt: "Global Women Impact" },
-  { src: reepls, alt: "Reepls" },
-  { src: uzzenSheerah, alt: "Uzzen Sheerah" },
-];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -45,8 +27,8 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <div className="theme-dark min-h-screen">
-      <SiteHeader variant="dark" />
+    <div className="min-h-screen">
+      <SiteHeader />
 
       {/* Hero */}
       <section className="relative flex min-h-screen items-center overflow-hidden px-6 pt-32 pb-24 md:px-12">
@@ -140,28 +122,8 @@ function Home() {
         </div>
       </section>
 
-      {/* Worked with */}
-      <section className="overflow-hidden border-b border-border py-10">
-        <div className="mx-auto max-w-[1600px] px-6 md:px-12">
-          <div className="company-marquee">
-            <div className="company-marquee__track">
-              {[...companyLogos, ...companyLogos].map((logo, i) => (
-                <div key={`${logo.alt}-${i}`} className="company-marquee__item">
-                  <img
-                    src={logo.src}
-                    alt={logo.alt}
-                    className={logo.crop ? "company-marquee__logo company-marquee__logo--cropped" : "company-marquee__logo"}
-                    style={logo.crop ? { objectPosition: logo.crop } : undefined}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* I do what I say */}
-      <section className="border-b border-border bg-[radial-gradient(circle_at_top,rgba(115,255,197,0.12),transparent_45%)] py-20 md:py-28">
+      <section className="border-b border-border bg-[radial-gradient(circle_at_top,rgba(37,99,235,0.1),transparent_45%)] py-20 md:py-28">
         <div className="mx-auto max-w-[1600px] px-6 md:px-12">
           <div className="mb-10 flex items-center justify-between gap-6">
             <span className="label-mono text-brand">03, I do what I say</span>
@@ -233,7 +195,7 @@ function Home() {
         </div>
 
         <div className="mt-12 flex justify-center">
-          <Link to="/work" className="inline-flex items-center rounded-full bg-[#8fe0ba] px-6 py-3 text-sm font-medium text-[#0b0b0a]">
+          <Link to="/work" className="inline-flex items-center rounded-full bg-brand px-6 py-3 text-sm font-medium text-brand-foreground">
             MORE PROJECTS →
           </Link>
         </div>

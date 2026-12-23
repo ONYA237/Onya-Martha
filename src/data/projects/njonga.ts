@@ -2,7 +2,7 @@ import { Project, ProjectDetail } from "./types";
 
 export const njongaFeatured: Project = {
   slug: "njonga",
-  index: "01",
+  index: "04",
   title: "Njonga",
   discipline: "UI/UX + Frontend",
   views: 84,

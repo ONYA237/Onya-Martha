@@ -122,7 +122,7 @@ function WorkPage() {
             href={profile.behance}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center rounded-full bg-brand px-5 py-3 text-sm font-medium text-[#0e1412] transition-transform duration-200 hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center rounded-full bg-brand px-5 py-3 text-sm font-medium text-brand-foreground transition-transform duration-200 hover:-translate-y-0.5"
           >
             View on Behance ↗
           </a>

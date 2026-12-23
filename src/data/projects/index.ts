@@ -1,103 +1,95 @@
 import { ProjectDetail, Project } from "./types";
+import { africoreFeatured, africoreDetail } from "./africore";
 import { yummyFeatured, yummyDetail } from "./yummy";
-import { ngoAdminDashboardFeatured, ngoAdminDashboardDetail } from "./ngo-admin-dashboard";
-import { trashnodeyDetail } from "./trashnodey";
-import { reeplsDetail } from "./reepls";
-import { treddarDetail } from "./treddar";
-import { dynamisDetail } from "./dynamis";
-import { uzzenSheerahDetail } from "./uzzen-sheerah";
+import { trashnodeyFeatured, trashnodeyDetail } from "./trashnodey";
+import { njongaFeatured, njongaDetail } from "./njonga";
 
 export const featuredProjects: Project[] = [
-	yummyFeatured,
-	ngoAdminDashboardFeatured,
+  africoreFeatured,
+  trashnodeyFeatured,
+  yummyFeatured,
+  njongaFeatured,
 ];
 
 export const archiveProjects = [];
 
 export const projectDetails: Record<string, ProjectDetail> = {
-	yummy: yummyDetail,
-	"ngo-admin-dashboard": ngoAdminDashboardDetail,
-	trashnodey: trashnodeyDetail,
-	reepls: reeplsDetail,
-	treddar: treddarDetail,
-	dynamis: dynamisDetail,
-	"uzzen-sheerah": uzzenSheerahDetail,
+  africore: africoreDetail,
+  trashnodey: trashnodeyDetail,
+  yummy: yummyDetail,
+  njonga: njongaDetail,
 };
 
-// Auto-wire local assets: if you upload images into `src/assets/projects/<slug>/...`,
-// Vite will expose them via import.meta.glob and we use those URLs to populate
-// missing `image`, `process[].image`, and `gallery` entries so uploads work automatically.
-const __assetMap = import.meta.glob('/src/assets/projects/**', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const __assetMap = import.meta.glob("/src/assets/projects/**", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
 for (const [slug, detail] of Object.entries(projectDetails)) {
-	const assetRoot = `/src/assets/projects/${slug}`;
+  const assetRoot = `/src/assets/projects/${slug}`;
+  const heroKey = Object.keys(__assetMap).find((key) =>
+    key.startsWith(`${assetRoot}/hero/`),
+  );
 
-	// Hero image
-	const heroKey = Object.keys(__assetMap).find((k) => k.startsWith(`${assetRoot}/hero/`));
-	if (heroKey && !detail.image) {
-		detail.image = __assetMap[heroKey];
-	}
+  if (heroKey && !detail.image) {
+    detail.image = __assetMap[heroKey];
+  }
 
-	// If this slug also appears in featuredProjects, ensure featured image is populated
-	const featured = featuredProjects.find((f) => f.slug === slug);
-	if (featured && !featured.image && heroKey) {
-		featured.image = __assetMap[heroKey];
-	}
+  const featured = featuredProjects.find((project) => project.slug === slug);
+  if (featured && !featured.image && heroKey) {
+    featured.image = __assetMap[heroKey];
+  }
 
-	// Process step images (process-01, process-02, ...)
-	if (detail.process && detail.process.length) {
-		detail.process = detail.process.map((step, idx) => {
-			if (step.image) return step;
-	const procDir1 = `${assetRoot}/process-${String(idx + 1).padStart(2, '0')}/`;
-	const procDir2 = `${assetRoot}/process-${idx + 1}/`;
-	const procKey = Object.keys(__assetMap).find((k) => k.startsWith(procDir1) || k.startsWith(procDir2));
-			if (procKey) return { ...step, image: __assetMap[procKey] };
-			return step;
-		});
-	}
+  if (detail.process?.length) {
+    detail.process = detail.process.map((step, index) => {
+      if (step.image) return step;
 
-	// Gallery: prefer explicit gallery folder, else use final-design folder
-	if ((!detail.gallery || detail.gallery.length === 0)) {
-		const galleryKeys = Object.keys(__assetMap).filter((k) => k.startsWith(`${assetRoot}/gallery/`));
-		if (galleryKeys.length) {
-			detail.gallery = galleryKeys.map((k) => __assetMap[k]);
-		} else {
-			const finalKeys = Object.keys(__assetMap).filter((k) => k.startsWith(`${assetRoot}/final-design/`));
-			if (finalKeys.length) detail.gallery = finalKeys.map((k) => __assetMap[k]);
-		}
-	}
-	// Specific section assets (problem, information-architecture, wireframes, final-design)
-	detail.assets = detail.assets ?? {};
+      const processDir = `${assetRoot}/process-${String(index + 1).padStart(2, "0")}/`;
+      const processKey = Object.keys(__assetMap).find((key) =>
+        key.startsWith(processDir),
+      );
+      return processKey ? { ...step, image: __assetMap[processKey] } : step;
+    });
+  }
 
-	const problemKey = Object.keys(__assetMap).find((k) => k.startsWith(`${assetRoot}/problem/`));
-	if (problemKey && !detail.assets.problem) detail.assets.problem = __assetMap[problemKey];
+  detail.assets = detail.assets ?? {};
 
-	const infoKeys = Object.keys(__assetMap).filter((k) => k.startsWith(`${assetRoot}/information-architecture/`));
-	if (infoKeys.length && !detail.assets.informationArchitecture) detail.assets.informationArchitecture = __assetMap[infoKeys[0]];
+  const problemKey = Object.keys(__assetMap).find((key) =>
+    key.startsWith(`${assetRoot}/problem/`),
+  );
+  if (problemKey && !detail.assets.problem) {
+    detail.assets.problem = __assetMap[problemKey];
+  }
 
-	const wireframeKeys = Object.keys(__assetMap).filter((k) => k.startsWith(`${assetRoot}/wireframes/`));
-	if (wireframeKeys.length && !detail.assets.wireframes) detail.assets.wireframes = wireframeKeys.map((k) => __assetMap[k]);
+  const informationArchitectureKey = Object.keys(__assetMap).find((key) =>
+    key.startsWith(`${assetRoot}/information-architecture/`),
+  );
+  if (informationArchitectureKey && !detail.assets.informationArchitecture) {
+    detail.assets.informationArchitecture =
+      __assetMap[informationArchitectureKey];
+  }
 
-	const finalKeysExplicit = Object.keys(__assetMap).filter((k) => k.startsWith(`${assetRoot}/final-design/`));
-	if (finalKeysExplicit.length && (!detail.assets.finalDesign || detail.assets.finalDesign.length === 0)) {
-		detail.assets.finalDesign = finalKeysExplicit.map((k) => __assetMap[k]);
-		// Also prefer final-design for gallery if not already set
-		if ((!detail.gallery || detail.gallery.length === 0)) detail.gallery = finalKeysExplicit.map((k) => __assetMap[k]);
-	}
+  const wireframeKeys = Object.keys(__assetMap).filter((key) =>
+    key.startsWith(`${assetRoot}/wireframes/`),
+  );
+  if (wireframeKeys.length && !detail.assets.wireframes) {
+    detail.assets.wireframes = wireframeKeys.map((key) => __assetMap[key]);
+  }
 
-	// Process images: collect images from process-01/, process-02/, ... into assets.process
-	const processKeys = Object.keys(__assetMap).filter((k) => k.startsWith(`${assetRoot}/process-`));
-	if (processKeys.length && (!detail.assets.process || detail.assets.process.length === 0)) {
-		// Group by directory name, then sort by directory to keep order
-		const grouped: Record<string, string[]> = {};
-		processKeys.forEach((k) => {
-			const m = k.match(new RegExp(`${assetRoot}/(process-[0-9]{1,2})/`));
-	const dir = m ? m[1] : 'process';
-	grouped[dir] = grouped[dir] || [];
-	grouped[dir].push(__assetMap[k]);
-	});
-	const ordered = Object.keys(grouped).sort().flatMap((d) => grouped[d]);
-	if (ordered.length) detail.assets.process = ordered;
-	}
+  const finalKeys = Object.keys(__assetMap).filter((key) =>
+    key.startsWith(`${assetRoot}/final-design/`),
+  );
+  if (finalKeys.length && !detail.assets.finalDesign?.length) {
+    detail.assets.finalDesign = finalKeys.map((key) => __assetMap[key]);
+  }
+
+  const processKeys = Object.keys(__assetMap).filter((key) =>
+    key.startsWith(`${assetRoot}/process-`),
+  );
+  if (processKeys.length && !detail.assets.process?.length) {
+    detail.assets.process = processKeys.map((key) => __assetMap[key]);
+  }
 }
 
 export const projects = Object.values(projectDetails);
